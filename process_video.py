@@ -241,15 +241,32 @@ def process_video(input_video, num_clips=5):
                 .run(overwrite_output=True, quiet=True)
             )
             
-            # Crop to 9:16
-            # Assuming input is landscape 16:9, we crop the center to make it 9:16
-            # crop=ih*(9/16):ih
-            logger.info("Cropping to 9:16...")
+            # Gaussian Blur Background Effect (Blurred Fill)
+            # 1. Background: Scale to height 1920 (to fill vertical frame), crop to 1080x1920, blur
+            # 2. Foreground: Scale to width 1080 (to fit width)
+            # 3. Overlay foreground on background
+            logger.info("Applying Gaussian Blur Background effect...")
             
-            # We need to explicitly map video and audio streams
-            # .filter() returns a video stream. We need to pass audio separately.
             input_stream = ffmpeg.input(clip_filename)
-            video_stream = input_stream.video.filter('crop', 'ih*(9/16)', 'ih')
+            split_streams = input_stream.video.split()
+            
+            # Background stream
+            bg_stream = (
+                split_streams[0]
+                .filter('scale', -1, 1920)
+                .filter('crop', 1080, 1920)
+                .filter('gblur', sigma=20)
+               #.filter('eq', brightness=0.1)
+            )
+            
+            # Foreground stream
+            fg_stream = (
+                split_streams[1]
+                .filter('scale', 1080, -1)
+            )
+            
+            # Combine
+            video_stream = ffmpeg.overlay(bg_stream, fg_stream, x='(W-w)/2', y='(H-h)/2')
             audio_stream = input_stream.audio
             
             (
