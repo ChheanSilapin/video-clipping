@@ -1,0 +1,14 @@
+[project]
+name = "pythonclip"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "clipsai>=0.2.1",
+    "ffmpeg-python>=0.2.0",
+    "openai-whisper>=20250625",
+    "python-magic-bin>=0.4.14; sys_platform == 'win32'",
+    "static-ffmpeg>=2.5",
+    "whisperx>=0.1.0",
+]
