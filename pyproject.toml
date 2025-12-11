@@ -11,4 +11,8 @@ dependencies = [
     "python-magic-bin>=0.4.14; sys_platform == 'win32'",
     "static-ffmpeg>=2.5",
     "whisperx>=0.1.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+    "nvidia-ml-py>=13.580.82",
 ]

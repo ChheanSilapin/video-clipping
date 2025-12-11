@@ -216,6 +216,7 @@ def process_video(input_video, num_clips=5):
 
     logger.info(f"Created {len(clips)} chunks.")
     
+    generated_files = []
     for i, clip in enumerate(clips):
         logger.info(f"Processing clip {i+1}/{len(clips)}")
         
@@ -338,12 +339,21 @@ def process_video(input_video, num_clips=5):
             )
             
             logger.info(f"Created {final_filename}")
+            generated_files.append(final_filename)
             
         except ffmpeg.Error as e:
             logger.error(f"FFmpeg error processing clip {i}: {e.stderr.decode() if e.stderr else str(e)}")
         finally:
             # Cleanup temp files
             print("Cleanup temp files...")
+            if os.path.exists(clip_filename):
+                os.remove(clip_filename)
+            if os.path.exists(cropped_filename):
+                os.remove(cropped_filename)
+            if os.path.exists(ass_filename):
+                os.remove(ass_filename)
+
+    return generated_files
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
