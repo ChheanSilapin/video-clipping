@@ -1,7 +1,7 @@
 from fastapi import APIRouter, UploadFile, File
 import shutil
 import os
-from process_video import process_video
+from app.services.process_video import process_video
 import uuid
 
 router = APIRouter()

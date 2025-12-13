@@ -1,6 +1,8 @@
-from router import router as generate_shorts
+from app.router.router import router as generate_shorts
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+
 
 
 

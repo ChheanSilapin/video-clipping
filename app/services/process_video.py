@@ -45,8 +45,7 @@ def safe_load(*args, **kwargs):
     return original_load(*args, **kwargs)
 torch.load = safe_load
 
-import whisper
-from clipsai import Transcriber
+
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -147,6 +146,8 @@ def create_ass_file(segments, filename="captions.ass"):
     return filename
 
 def process_video(input_video, num_clips=5):
+    import whisper
+    from clipsai import Transcriber
     if not os.path.exists(input_video):
         logger.error(f"Input video not found: {input_video}")
         return
